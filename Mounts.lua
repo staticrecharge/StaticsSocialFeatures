@@ -275,37 +275,42 @@ Description:	Adds an entry to the Mount list context menu.
 ------------------------------------------------------------------------------------------------]]--
 function Mounts:MountContextMenu()
   local Parent = self:GetParent()
-	ZO_PostHook(ZO_CollectibleTile_Keyboard, 'AddMenuOptions', function(self_)
-		if self_.collectibleData:GetCategoryType() == COLLECTIBLE_CATEGORY_TYPE_MOUNT and Parent.CH.multiMountEnable then
-			AddCustomMenuItem("SSF Set Mount", function()
-				local id = self_.collectibleData:GetId()
-				local index = self.SoloMount:GetChoiceByValue(id)
-				if index then
-					Parent.CH.soloMount = id
-					return
-				end
-				index = self.MultiMount:GetChoiceByValue(id)
-				if index then
-					Parent.CH.multiMount = id
-					return
-				end
-			end)
+	
+	ZO_PreHook(ZO_CollectibleTile_Keyboard, "ShowMenu", function(self_)
+		local data = self_.collectibleData
+		if data:GetCategoryType() == COLLECTIBLE_CATEGORY_TYPE_MOUNT and Parent.CH.multiMountEnable then
+			local ZO_ShowMenu = ShowMenu
+			function ShowMenu(...)
+				ShowMenu = ZO_ShowMenu
+				AddCustomMenuItem("SSF Set Mount", function()
+					local id = data:GetId()
+					local index = self.SoloMount:GetChoiceByValue(id)
+					if index then
+						Parent.CH.soloMount = id
+						return
+					end
+					index = self.MultiMount:GetChoiceByValue(id)
+					if index then
+						Parent.CH.multiMount = id
+						return
+					end
+				end)
+				return ShowMenu(...)
+			end
 		end
 	end)
 
-	ZO_PostHook(ZO_CollectibleImitationTile_Keyboard, 'ShowMenu', function(self_)
+	ZO_PreHook(ZO_CollectibleImitationTile_Keyboard, 'ShowMenu', function(self_)
 		local data = self_.imitationCollectibleData
 		if data.randomMountType and Parent.CH.multiMountEnable then
-			-- recreate the original menu entry and then add SSF item
-			ClearMenu()
-			local stringId = self_:GetPrimaryInteractionStringId()
-			if stringId and self_:IsUsable() then
-				AddMenuItem(GetString(stringId), function() self_:Use() end)
+			local ZO_ShowMenu = ShowMenu
+			function ShowMenu(...)
+				ShowMenu = ZO_ShowMenu
+				AddCustomMenuItem("SSF Set Mount", function()
+					Parent.CH.soloMount = data.randomMountType + 6 --offset id by 6, first collectible that's not a mount
+				end)
+				return ShowMenu(...)
 			end
-			AddCustomMenuItem("SSF Set Mount", function()
-				Parent.CH.soloMount = data.randomMountType
-			end)
-			ShowMenu()
 		end
 	end)
 end

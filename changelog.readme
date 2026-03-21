@@ -1,3 +1,6 @@
+2.0.1
+  - Fixed an issue with the collections context menu not working properly
+
 2.0.0
   - Fixed bug with mutual guilds showing for the user
   - Upped requirement for LibStatic to version 2

@@ -1,7 +1,7 @@
 --[[------------------------------------------------------------------------------------------------
 Title:					Static's Social Features
 Author:					Static_Recharge
-Version:				2.0.0
+Version:				2.0.1
 Description:		Adds specific social featues.
 ------------------------------------------------------------------------------------------------]]--
 
@@ -37,7 +37,7 @@ Description:	Initializes all of the variables, modules, slash commands, keybinds
 function StaticsSocialFeatures:Initialize()
 	-- Static definitions
 	self.addonName = "StaticsSocialFeatures"
-	self.addonVersion = "2.0.0"
+	self.addonVersion = "2.0.1"
 	self.varsVersion = 2 -- SHOULD BE 2
 	self.charVarsVersion = 1
 	self.author = "|CFF0000Static_Recharge|r"
