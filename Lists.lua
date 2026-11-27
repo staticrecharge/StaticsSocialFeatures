@@ -182,7 +182,7 @@ function Lists.FriendKeybindStripHook()
 		self_.keybindStripDescriptor[2].visible = function()
 			if IsGroupModificationAvailable() and self_.mouseOverRow then
 				local data = ZO_ScrollList_GetData(self_.mouseOverRow)
-				if data and data.hasCharacter and (data.online or (SSF.SV.Favs[data.displayName] and SSF.SV.groupInvite ~= SSF.AllFavNone.None) or SSF.SV.groupInvite == SSF.AllFavNone.All) then
+				if data and data.hasCharacter and (data.online or (SSF.SV.Favs[data.displayName] and SSF.SV.groupInvite ~= SSF.AllFavNone.List.None) or SSF.SV.groupInvite == SSF.AllFavNone.List.All) then
 					return true
 				end
 			end
@@ -231,7 +231,7 @@ Description:	Hooks into the friends list to add mutual guilds to the tooltips.
 function Lists.FriendListTooltipHook()
 	ZO_PostHook(ZO_SocialListKeyboard, 'DisplayName_OnMouseEnter', function(self_, control)
 		--Lists.Chat:Debug("Friend List Tooltip prehook started.")
-		if SSF.SV.sharedGuilds == SSF.AllFavNone.None then return end
+		if SSF.SV.sharedGuilds == SSF.AllFavNone.List.None then return end
 		local row = control:GetParent()
     local data = ZO_ScrollList_GetData(row)
 		local guilds = {}
@@ -245,7 +245,7 @@ function Lists.FriendListTooltipHook()
 			end
 		end
 		guilds = table.concat(guilds, "\n")
-		if data and data.hasCharacter and guilds ~= "" and (SSF.SV.sharedGuilds == SSF.AllFavNone.All or (SSF.SV.sharedGuilds == SSF.AllFavNone.Fav and  SSF.SV.Favs[data.displayName])) then
+		if data and data.hasCharacter and guilds ~= "" and (SSF.SV.sharedGuilds == SSF.AllFavNone.List.All or (SSF.SV.sharedGuilds == SSF.AllFavNone.List.Fav and  SSF.SV.Favs[data.displayName])) then
 			SetTooltipText(InformationTooltip, guilds)
 		end
 	end)
@@ -294,12 +294,12 @@ function Lists.FriendListContextMenu()
 		local name = data.displayName
 		if SSF.SV.Favs[name] then 
 			AddCustomMenuItem("Remove Fav Friend", function() Lists.RemoveFavFriend(name) end)
-			if data.status == SSF.PlayerStatus.Offline and SSF.SV.groupInvite ~= SSF.AllFavNone.None then
+			if data.status == SSF.PlayerStatus.List.Offline and SSF.SV.groupInvite ~= SSF.AllFavNone.List.None then
 				AddCustomMenuItem("Invite to Group", function() GroupInviteByName(name) end)
 			end
 		else
 			AddCustomMenuItem("Add Fav Friend", function() Lists.AddFavFriend(name) end)
-			if data.status == SSF.PlayerStatus.Offline and SSF.SV.groupInvite == SSF.AllFavNone.All then
+			if data.status == SSF.PlayerStatus.List.Offline and SSF.SV.groupInvite == SSF.AllFavNone.List.All then
 				AddCustomMenuItem("Invite to Group", function() GroupInviteByName(name) end)
 			end
 		end

@@ -1,3 +1,6 @@
+2.0.2
+  - Updated to reflect changes in LibStatic
+
 2.0.1
   - Fixed an issue with the collections context menu not working properly
 

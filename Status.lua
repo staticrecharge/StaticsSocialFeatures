@@ -114,14 +114,14 @@ function Status.PlayerIdle()
 		or IsUnitSwimming("player")
 	then
 		Status.afkAccumulator = 0
-    if GetPlayerStatus() == SSF.PlayerStatus.Away then
-      SelectPlayerStatus(SSF.PlayerStatus.Online)
+    if GetPlayerStatus() == SSF.PlayerStatus.List.Away then
+      SelectPlayerStatus(SSF.PlayerStatus.List.Online)
       if afkNotice then SSF.Notifications.Notify("Switched to Online.") end
     end
   else
     Status.afkAccumulator = Status.afkAccumulator + 1
-    if Status.afkAccumulator >= SSF.SV.afkTimeout and GetPlayerStatus() == SSF.PlayerStatus.Online then
-      SelectPlayerStatus(SSF.PlayerStatus.Away)
+    if Status.afkAccumulator >= SSF.SV.afkTimeout and GetPlayerStatus() == SSF.PlayerStatus.List.Online then
+      SelectPlayerStatus(SSF.PlayerStatus.List.Away)
       if afkNotice then SSF.Notifications.Notify("Switched to AFK.") end
     end
   end
@@ -150,11 +150,11 @@ function Status.OfflineTimerUpdate()
   local time = os.clock()
   local offlineEnabled = SSF.SV.offlineTimerEnabled
   -- unregister if they already switched to online or if they disabled it.
-  if not offlineEnabled or GetPlayerStatus() == SSF.PlayerStatus.Online then
+  if not offlineEnabled or GetPlayerStatus() == SSF.PlayerStatus.List.Online then
     EM:UnregisterForUpdate(Status.offlineEventSpace)
   end
-  if time >= SSF.SV.offlineTimerEnd and GetPlayerStatus() == SSF.PlayerStatus.Offline then    
-    SelectPlayerStatus(SSF.PlayerStatus.Online)
+  if time >= SSF.SV.offlineTimerEnd and GetPlayerStatus() == SSF.PlayerStatus.List.Offline then    
+    SelectPlayerStatus(SSF.PlayerStatus.List.Online)
     if SSF.SV.offlineTimerNotice then SSF.Notifications.Notify("Automatically set to Online.") end
   end
 end
@@ -180,11 +180,11 @@ function Status.OnPlayerActivated(eventCode, initial)
 			SelectPlayerStatus(SSF.SV.accountOverride)
 			SSF.Chat:Debug(zo_strformat("Player Status set to <<1>>", SSF.SV.accountOverride))
 		elseif
-			SSF.SV.Characters[i].charOverride ~= SSF.PlayerStatus.Disabled and SSF.SV.Characters[i].charOverrideLogin then
+			SSF.SV.Characters[i].charOverride ~= SSF.PlayerStatus.List.Disabled and SSF.SV.Characters[i].charOverrideLogin then
 			SelectPlayerStatus(SSF.SV.Characters[i].charOverride)
 			SSF.Chat:Debug(zo_strformat("Player Status set to <<1>>", SSF.SV.Characters[i].charOverride))
 		end
-		if SSF.SV.offlineNotice and GetPlayerStatus() == SSF.PlayerStatus.Offline then
+		if SSF.SV.offlineNotice and GetPlayerStatus() == SSF.PlayerStatus.List.Offline then
 			SSF.Notifications.Notify("You are set to offline.")
 		end
 	end
@@ -207,7 +207,7 @@ Description:	Fired when there is a chat message. Checking for outgoing whispers 
 function Status.OnEventChatMessageChannel(eventCode, channelType, fromName, text, isCustomerService, fromDisplayName)
 	if channelType ~= CHAT_CHANNEL_WHISPER_SENT then return end
 	SSF.Chat:Debug("OnEventChatMessageChannel event fired.")
-	if GetPlayerStatus() == SSF.PlayerStatus.Offline and SSF.SV.whisperNotice then
+	if GetPlayerStatus() == SSF.PlayerStatus.List.Offline and SSF.SV.whisperNotice then
 		SSF.Notifications.Notify("You are set to offline and cannot receive replies to whispers.")
 	end
 end

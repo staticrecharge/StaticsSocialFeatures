@@ -1,12 +1,20 @@
 {
-  // See https://go.microsoft.com/fwlink/?LinkId=733558
+  // See https://microsoft.com
   // for the documentation about the tasks.json format
   "version": "2.0.0",
   "tasks": [
     {
       "label": "copy",
       "type": "shell",
-      "command": "robocopy 'E:\\Documents\\Add-on Dev\\StaticsSocialFeatures' 'E:\\Documents\\Elder Scrolls Online\\live\\AddOns\\StaticsSocialFeatures' Lists.lua Status.lua Notifications.lua StaticsSocialFeatures.addon StaticsSocialFeatures.lua Settings.lua changelog.readme Bindings.xml Mounts.lua",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "linux": {
+        "command": "rm -f \"$HOME/.local/share/Steam/steamapps/compatdata/306130/pfx/drive_c/users/steamuser/Documents/Elder Scrolls Online/live/AddOns/StaticsSocialFeatures\"/*.addon && install -D -m 644 -t \"$HOME/.local/share/Steam/steamapps/compatdata/306130/pfx/drive_c/users/steamuser/Documents/Elder Scrolls Online/live/AddOns/StaticsSocialFeatures\" Lists.lua Status.lua Notifications.lua StaticsSocialFeatures.txt StaticsSocialFeatures.lua Settings.lua changelog.readme Bindings.xml Mounts.lua"
+      },
+      "windows": {
+        "command": "del /Q 'E:\\Documents\\Elder Scrolls Online\\live\\AddOns\\StaticsSocialFeatures\\*.addon' 2>nul & robocopy '${workspaceFolder}' 'E:\\Documents\\Elder Scrolls Online\\live\\AddOns\\StaticsSocialFeatures' Lists.lua Status.lua Notifications.lua StaticsSocialFeatures.txt StaticsSocialFeatures.lua Settings.lua changelog.readme Bindings.xml Mounts.lua"
+      },
       "problemMatcher": [],
       "group": {
         "kind": "build",

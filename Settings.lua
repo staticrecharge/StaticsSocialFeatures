@@ -274,8 +274,8 @@ function Settings.CreateSettingsPanel()
 	optionsData[i] = {
 		type = "dropdown",
 		name = "Account Wide Status", -- or string id or function returning a string
-		choices = SSF.PlayerStatus.GetChoices(),
-		choicesValues = SSF.PlayerStatus.GetValues(), -- if specified, these values will get passed to setFunc instead (optional)
+		choices = SSF.PlayerStatus:GetChoices(),
+		choicesValues = SSF.PlayerStatus:GetValues(), -- if specified, these values will get passed to setFunc instead (optional)
 		getFunc = function() return SSF.SV.accountOverride end, -- if multiSelect is true the getFunc must return a table
 		setFunc = function(var) SSF.SV.accountOverride = var end, -- if multiSelect is true the setFunc's var must be a table
 		width = "full", -- or "half" (optional)
@@ -293,7 +293,7 @@ function Settings.CreateSettingsPanel()
 		setFunc = function(value) SSF.SV.accountOverrideLogin = value end,
 		width = "half",
 		tooltip = "Force the selected status on character login.",
-		disabled = function() return SSF.SV.accountOverride == SSF.PlayerStatus.disabled or not SSF.SV.accountOverrideEnabled end,
+		disabled = function() return SSF.SV.accountOverride == SSF.PlayerStatus.List.Disabled or not SSF.SV.accountOverrideEnabled end,
 		default = SSF.Defaults.accountOverrideLogin,
 	}
 
@@ -305,7 +305,7 @@ function Settings.CreateSettingsPanel()
 		setFunc = function(value) SSF.SV.accountOverrideLogout = value end,
 		width = "half",
 		tooltip = "Force the selected status on character logout.",
-		disabled = function() return SSF.SV.accountOverride == SSF.PlayerStatus.disabled or not SSF.SV.accountOverrideEnabled end,
+		disabled = function() return SSF.SV.accountOverride == SSF.PlayerStatus.List.Disabled or not SSF.SV.accountOverrideEnabled end,
 		default = SSF.Defaults.accountOverrideLogout,
 	}
 
@@ -322,8 +322,8 @@ function Settings.CreateSettingsPanel()
 		subcontrols[j] = {
 			type = "dropdown",
 			name = "Status", -- or string id or function returning a string
-			choices = SSF.PlayerStatus.GetChoices(),
-			choicesValues = SSF.PlayerStatus.GetValues(), -- if specified, these values will get passed to setFunc instead (optional)
+			choices = SSF.PlayerStatus:GetChoices(),
+			choicesValues = SSF.PlayerStatus:GetValues(), -- if specified, these values will get passed to setFunc instead (optional)
 			getFunc = function() return char.charOverride end, -- if multiSelect is true the getFunc must return a table
 			setFunc = function(var) char.charOverride = var end, -- if multiSelect is true the setFunc's var must be a table
 			width = "full", -- or "half" (optional)
@@ -340,7 +340,7 @@ function Settings.CreateSettingsPanel()
 			setFunc = function(value) char.charOverrideLogin = value end,
 			width = "half",
 			tooltip = "Force the selected status on character login.",
-			disabled = function() return char.charOverride == SSF.PlayerStatus.Disabled end,
+			disabled = function() return char.charOverride == SSF.PlayerStatus.List.Disabled end,
 			default = SSF.Defaults.charOverrideLogin,
 		}
 
@@ -352,7 +352,7 @@ function Settings.CreateSettingsPanel()
 			setFunc = function(value) char.charOverrideLogout = value end,
 			width = "half",
 			tooltip = "Force the selected status on character logout.",
-			disabled = function() return char.charOverride == SSF.PlayerStatus.Disabled end,
+			disabled = function() return char.charOverride == SSF.PlayerStatus.List.Disabled end,
 			default = SSF.Defaults.charOverrideLogout,
 		}
 
@@ -503,7 +503,7 @@ function Settings.CreateSettingsPanel()
     tooltip = "If disabled the friend notices will follow the notification settings above.",
     width = "full",
 		default = SSF.Defaults.friendMsgChat,
-		disabled = function() return SSF.SV.friendMsg == SSF.AllFavNone.None end,
+		disabled = function() return SSF.SV.friendMsg == SSF.AllFavNone.List.None end,
 	}
 
   i = i + 1
@@ -671,7 +671,7 @@ function Settings.CreateSettingsPanel()
     tooltip = "Turns on extra messages for the purposes of debugging. Not intended for normal use. Must have chat messages enabled.",
     width = "half",
 		default = SSF.Defaults.debugEnabled,
-		disabled = not SSF.SV.debugEnabled,
+		disabled = function() return not SSF.SV.chatEnabled end,
 	}
 
 	local function LAMPanelCreated(panel)
@@ -711,7 +711,7 @@ function Settings.Update()
 	local M = SSF.Mounts
 	local G = SSF.Guilds
 
-	M:UpdateMountData()
+	M.UpdateMountData()
 	C.SoloMDD:UpdateChoices(M.SoloMount:GetChoices(), M.SoloMount:GetValues())
 	C.SoloMDD:UpdateValue()
 	C.MultiMDD:UpdateChoices(M.MultiMount:GetChoices(), M.MultiMount:GetValues())

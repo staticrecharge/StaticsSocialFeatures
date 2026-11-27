@@ -92,17 +92,17 @@ function SSF.Initialize()
 	SSF.Defaults = {
 		-- Friends List
 		favFriendsTop = true,
-		sharedGuilds = SSF.AllFavNone.All,
+		sharedGuilds = SSF.AllFavNone.List.All,
 		sharedGuildsGroup = true,
 		favIconSize = 90, -- %
 		favIconInheritColor = false,
 		favIconTexture = SSF.IconTextures[1],
 
 		-- Status
-		charOverride = SSF.PlayerStatus.Disabled,
+		charOverride = SSF.PlayerStatus.List.Disabled,
 		charOverrideLogin = false,
 		charOverrideLogout = false,
-		accountOverride = SSF.PlayerStatus.Disabled,
+		accountOverride = SSF.PlayerStatus.List.Disabled,
 		accountOverrideLogin = false,
 		accountOverrideLogout = false,
 		accountOverrideEnabled = true,
@@ -111,10 +111,10 @@ function SSF.Initialize()
 
 		-- Notifications
 		offlineNotice = true,
-		groupInvite = SSF.AllFavNone.All,
+		groupInvite = SSF.AllFavNone.List.All,
 		whisperNotice = true,
 		notificationType = SSF.NotificationTypes["Center Screen"],
-		notificationSize = SSF.NotificationSizes.Medium,
+		notificationSize = SSF.NotificationSizes.List.Medium,
 		notificationSound = SSF.NotificationSounds["Book Acquired"],
 		afkNotice = true,
 		offlineTimerEnabled = false,
@@ -122,7 +122,7 @@ function SSF.Initialize()
 		offlineTimerNotice = true,
 		offlineTimerEnd = nil,
 		multiMountNotify = true,
-		friendMsg = SSF.AllFavNone.All,
+		friendMsg = SSF.AllFavNone.List.All,
 		friendMsgChat = true,
 
 		-- Repped Guild
@@ -242,7 +242,7 @@ function SSF.LogoutQuitHook()
 			SSF.Chat:Debug(zo_strformat("Player status set to <<1>>", SSF.SV.accountOverride))
 		else
 			local i = SSF.GetCharacterIndex()
-			if SSF.SV.Characters[i].charOverride ~= SSF.PlayerStatus.Disabled and SSF.SV.Characters[i].charOverrideLogout then
+			if SSF.SV.Characters[i].charOverride ~= SSF.PlayerStatus.List.Disabled and SSF.SV.Characters[i].charOverrideLogout then
 				SelectPlayerStatus(SSF.SV.Characters[i].charOverride)
 				SSF.Chat:Debug(zo_strformat("Player status set to <<1>>", SSF.SV.Characters[i].charOverride))
 			end
@@ -262,11 +262,11 @@ Description:	Hooks into the friends message to allow only showing for fav friend
 function SSF.FriendMessageHook()
 	function SSF.OnFriendStatusChanged(eventCode, displayName, characterName, oldStatus, newStatus)
 		SSF.Chat:Debug("Friend Message prehook started.")
-		if SSF.SV.friendMsg == SSF.AllFavNone.None then return end
-		if SSF.SV.friendMsg == SSF.AllFavNone.Fav and SSF.SV.Favs[displayName] then
-			if not SSF.SV.friendMsgChat and SSF.SV.notificationType ~= SSF.NotificationTypes.Chat then
-				local wasOnline = oldStatus ~= SSF.PlayerStatus.Offline
-				local isOnline = newStatus ~= SSF.PlayerStatus.Offline
+		if SSF.SV.friendMsg == SSF.AllFavNone.List.None then return end
+		if SSF.SV.friendMsg == SSF.AllFavNone.List.Fav and SSF.SV.Favs[displayName] then
+			if not SSF.SV.friendMsgChat and SSF.SV.notificationType ~= SSF.NotificationTypes.List.Chat then
+				local wasOnline = oldStatus ~= SSF.PlayerStatus.List.Offline
+				local isOnline = newStatus ~= SSF.PlayerStatus.List.Offline
 				if wasOnline ~= isOnline then
 					local text
 					if isOnline then
@@ -280,7 +280,7 @@ function SSF.FriendMessageHook()
 			end
 		end
 	end
-	if SSF.SV.friendMsg ~= SSF.AllFavNone.All and SSF.chatRouterEventRedirected == false then
+	if SSF.SV.friendMsg ~= SSF.AllFavNone.List.All and SSF.chatRouterEventRedirected == false then
 		EM:UnregisterForEvent("ChatRouter", EVENT_FRIEND_PLAYER_STATUS_CHANGED)
 		EM:RegisterForEvent("ChatRouter", EVENT_FRIEND_PLAYER_STATUS_CHANGED, SSF.OnFriendStatusChanged)
 		SSF.chatRouterEventRedirected = true

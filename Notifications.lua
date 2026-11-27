@@ -31,18 +31,18 @@ Description:	Initializes all of the variables and tables.
 function Notifications.Initialize()
   local SV = SSF.SV
   Notifications.NotificationHandlers = {
-    [SSF.NotificationTypes.Chat] = function(message)
+    [SSF.NotificationTypes.List.Chat] = function(message)
       if not message then return end
       SSF.Chat:Msg(message)
       if SV.notificationSound then PlaySound(SV.notificationSound) end
     end,
-    [SSF.NotificationTypes["Center Screen"]] = function(message)
+    [SSF.NotificationTypes.List["Center Screen"]] = function(message)
       local messageParams = CSA:CreateMessageParams(SV.notificationSize, SV.notificationSound)
       messageParams:SetText(message)
       messageParams:SetCSAType(CENTER_SCREEN_ANNOUNCE_TYPE_LORE_BOOK_LEARNED)
       CSA:AddMessageWithParams(messageParams)
     end,
-    [SSF.NotificationTypes.Alert] = function(message)
+    [SSF.NotificationTypes.List.Alert] = function(message)
       ZO_Alert(UI_ALERT_CATEGORY_ALERT, SV.notificationSound, message)
     end,
   }
