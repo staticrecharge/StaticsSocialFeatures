@@ -127,11 +127,11 @@ function Mounts.MountPlayer()
 		local name = GroupMultiMounts[1].name
 		UseMountAsPassenger(name)
 		if SSF.SV.multiMountNotify then
-			SSF.Notifications:Notify(zo_strformat("Mounted <<1>> as a passenger.", name))
+			SSF.Notifications.Notify(zo_strformat("Mounted <<1>> as a passenger.", name))
 		end
 	else
 		if SSF.SV.multiMountNotify then
-			SSF.Notifications:Notify(zo_strformat("No multi-mount within range."))
+			SSF.Notifications.Notify(zo_strformat("No multi-mount within range."))
 		end
 	end
 end
@@ -191,8 +191,8 @@ function Mounts.UpdateMountData()
 	table.insert(SoloMountCollectionData.name, 2, "-- Random Mount")
 
 	-- convert to paired lists and sort
-	Mounts.MultiMount = LibStatic:PairedListNew(MultiMountCollectionData.name, MultiMountCollectionData.id)
-	Mounts.SoloMount = LibStatic:PairedListNew(SoloMountCollectionData.name, SoloMountCollectionData.id)
+	Mounts.MultiMount = LibStatic.PairedListNew(MultiMountCollectionData.name, MultiMountCollectionData.id)
+	Mounts.SoloMount = LibStatic.PairedListNew(SoloMountCollectionData.name, SoloMountCollectionData.id)
 	Mounts.MultiMount:Sort()
 	Mounts.SoloMount:Sort()
 end
@@ -261,7 +261,7 @@ end
 
 
 --[[------------------------------------------------------------------------------------------------
-SSF:MountContextMenu()
+Mounts.MountContextMenu()
 Inputs:			  None
 Outputs:			None
 Description:	Adds an entry to the Mount list context menu.

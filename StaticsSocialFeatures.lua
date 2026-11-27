@@ -270,9 +270,9 @@ function SSF.FriendMessageHook()
 				if wasOnline ~= isOnline then
 					local text
 					if isOnline then
-						SSF.Notifications:Notify(zo_strformat(SI_FRIENDS_LIST_FRIEND_CHARACTER_LOGGED_ON, displayName, characterName))
+						SSF.Notifications.Notify(zo_strformat(SI_FRIENDS_LIST_FRIEND_CHARACTER_LOGGED_ON, displayName, characterName))
 					else
-						SSF.Notifications:Notify(zo_strformat(SI_FRIENDS_LIST_FRIEND_CHARACTER_LOGGED_OFF, displayName, characterName))
+						SSF.Notifications.Notify(zo_strformat(SI_FRIENDS_LIST_FRIEND_CHARACTER_LOGGED_OFF, displayName, characterName))
 					end
 				end
 			else
@@ -313,7 +313,7 @@ Inputs:			  initial 														- (bool) true if first load after login
 Outputs:			None
 Description:	Fires once after load or reload. Performs various on load functions.
 ------------------------------------------------------------------------------------------------]]--
-function SSF.OnPlayerActivated(initial)
+function SSF.OnPlayerActivated(eventCode, initial)
 	-- Repped Guild Update
 	SSF.ReppedGuildAccountWideUpdate()
 	SSF.MarqueeUpdate()
@@ -395,7 +395,7 @@ Outputs:			None
 Description:	For internal add-on testing only.
 ------------------------------------------------------------------------------------------------]]--
 function SSF.Test(...)
-	--SSF.Notifications:Notify(...)
+	--SSF.Notifications.Notify(...)
 	--SSF.Chat(...)
 end
 

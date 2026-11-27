@@ -116,13 +116,13 @@ function Status.PlayerIdle()
 		Status.afkAccumulator = 0
     if GetPlayerStatus() == SSF.PlayerStatus.Away then
       SelectPlayerStatus(SSF.PlayerStatus.Online)
-      if afkNotice then SSF.Notifications:Notify("Switched to Online.") end
+      if afkNotice then SSF.Notifications.Notify("Switched to Online.") end
     end
   else
     Status.afkAccumulator = Status.afkAccumulator + 1
     if Status.afkAccumulator >= SSF.SV.afkTimeout and GetPlayerStatus() == SSF.PlayerStatus.Online then
       SelectPlayerStatus(SSF.PlayerStatus.Away)
-      if afkNotice then SSF.Notifications:Notify("Switched to AFK.") end
+      if afkNotice then SSF.Notifications.Notify("Switched to AFK.") end
     end
   end
 end
@@ -155,7 +155,7 @@ function Status.OfflineTimerUpdate()
   end
   if time >= SSF.SV.offlineTimerEnd and GetPlayerStatus() == SSF.PlayerStatus.Offline then    
     SelectPlayerStatus(SSF.PlayerStatus.Online)
-    if SSF.SV.offlineTimerNotice then SSF.Notifications:Notify("Automatically set to Online.") end
+    if SSF.SV.offlineTimerNotice then SSF.Notifications.Notify("Automatically set to Online.") end
   end
 end
 
@@ -185,7 +185,7 @@ function Status.OnPlayerActivated(eventCode, initial)
 			SSF.Chat:Debug(zo_strformat("Player Status set to <<1>>", SSF.SV.Characters[i].charOverride))
 		end
 		if SSF.SV.offlineNotice and GetPlayerStatus() == SSF.PlayerStatus.Offline then
-			SSF.Notifications:Notify("You are set to offline.")
+			SSF.Notifications.Notify("You are set to offline.")
 		end
 	end
 	EM:UnregisterForEvent(Status.eventSpace, EVENT_PLAYER_ACTIVATED)
@@ -208,7 +208,7 @@ function Status.OnEventChatMessageChannel(eventCode, channelType, fromName, text
 	if channelType ~= CHAT_CHANNEL_WHISPER_SENT then return end
 	SSF.Chat:Debug("OnEventChatMessageChannel event fired.")
 	if GetPlayerStatus() == SSF.PlayerStatus.Offline and SSF.SV.whisperNotice then
-		SSF.Notifications:Notify("You are set to offline and cannot receive replies to whispers.")
+		SSF.Notifications.Notify("You are set to offline and cannot receive replies to whispers.")
 	end
 end
 
